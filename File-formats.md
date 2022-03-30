@@ -14,7 +14,7 @@ Additional specifications may be given on their own lines, which will not be tak
 
 - `fingermap:` Specifies the name of a fingermap found in `/fingermaps/`, which will be used for the layout. Defaults to `traditional` if not given.
 - `board:` Specifies the name of a board found in `/boards/`, which will be used for the layout. Defaults to `ansi` if not given.
-- `first_pos:` Specifies the position of the first key in the layout. The format for this is `first_pos: ROW col`. Defaults to `TOP 1` if not given. Scroll to the bottom of the page for additional information on rows and columns.
+- `first_pos:` Specifies the position of the first key in the layout. The format for this is `first_pos: ROW col`. Defaults to `TOP 1` if not given.  [[More info|Terminology#rows-and-columns]]
 
 # Fingermaps
 
@@ -26,11 +26,11 @@ LP LP LR LM LI LI RI RI RM RR RP RP RP RP
 LP LP LR LM LI LI RI RI RM RR RP RP RP
 LP LR LM LI LI LI RI RI RM RR RP RP
 ```
-A finger is specified for each key. (Scroll to the bottom of the page for more information on fingers.) Keys are separated using single spaces. If multiple spaces appear, the key(s) that would have been between the spaces will be skipped. 
+A finger ([[more info|Terminology#fingers]]) is specified for each key. Keys are separated using single spaces. If multiple spaces appear, the key(s) that would have been between the spaces will be skipped. 
 
 Additional specifications may be given on their own lines, which will not be taken as part of the fingermap. These options are:
 
-- `first_pos:` Specifies the position of the first key in the fingermap. The format for this is `first_pos: ROW col`. Defaults to `NUMBER 0` if not given. Scroll to the bottom of the page for additional information on rows and columns.
+- `first_pos:` Specifies the position of the first key in the fingermap. The format for this is `first_pos: ROW col`. Defaults to `NUMBER 0` if not given. [[More info|Terminology#rows-and-columns]]
 
 # Boards
 
@@ -47,11 +47,10 @@ THUMB 5 9.75 0.0
 THUMB 6 11.25 0.0 8
 ```
 
-Each line in the specification describes the physical coordinates of one or more keys. Scroll to the bottom of the page for more information about coordinates.
-
+Each line in the specification describes the physical coordinates of one or more keys. [[More info|Terminology#coordinates]]
 The format of each line is `ROW col x y col2`.
 
-- `ROW` and `col` specify the position of the key in question. (This is the same `ROW` and `col` used in fingermaps. Scroll to the bottom of the page for more info.)
+- `ROW` and `col` specify the position of the key in question. [[More info|Terminology#rows-and-columns]]
 - `x` and `y` specify the coordinates of the key.
 - `col2` is optional. If present, additional keys in the row will be specified up to and including the key at `ROW col2`, each spaced a distance of +1.0 from the previous key. This feature allows evenly spaced runs of keys to be described in one line, greatly improving conciseness.  
   For example,  
@@ -82,4 +81,4 @@ A maximum allowable usage frequency is specified for each key. Keys are separate
 
 Additional specifications may be given on their own lines, which will not be taken as part of the constraintmap. These options are:
 
-- `first_pos:` Specifies the position of the first key in the constraintmap. The format for this is `first_pos: ROW col`. Defaults to `TOP 1` if not given. Scroll to the bottom of the page for additional information on rows and columns.
+- `first_pos:` Specifies the position of the first key in the constraintmap. The format for this is `first_pos: ROW col`. Defaults to `TOP 1` if not given. [[More info|Terminology#rows-and-columns]]
