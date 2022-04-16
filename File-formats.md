@@ -16,7 +16,7 @@ Additional specifications may be given on their own lines, which will not be tak
 
 - `fingermap:` Specifies the name of a fingermap found in `/fingermaps/`, which will be used for the layout. Defaults to `traditional` if not given.
 - `board:` Specifies the name of a board found in `/boards/`, which will be used for the layout. Defaults to `ansi` if not given.
-- `first_pos:` Specifies the position of the first key in the layout. The format for this is `first_pos: ROW col`. Defaults to `TOP 1` if not given.  [[More info|data-types#rows-and-columns]]
+- `first_pos:` Specifies the [[position|data-types#rows-and-columns]] of the first key in the layout. The format for this is `first_pos: ROW col`. Defaults to `TOP 1` if not given.
 
 A key may not appear more than once in the layout.
 
@@ -31,13 +31,13 @@ LP LP LR LM LI LI RI RI RM RR RP RP RP
 LP LR LM LI LI LI RI RI RM RR RP RP
 LP  LT LT RT RT
 ```
-A finger ([[more info|data-types#fingers]]) is specified for each key. Keys are separated using single spaces. If multiple spaces appear, the key(s) that would have been between the spaces will be skipped. Layouts do not need to use every key specified in the fingermap.
+A [[finger|data-types#fingers]] is specified for each key. Keys are separated using single spaces. If multiple spaces appear, the key(s) that would have been between the spaces will be skipped. Layouts do not need to use every key specified in the fingermap. Conversely, keys not specified in the fingermap will be assigned to a finger called `UNKNOWN`.
 
 Double slashes `//` in the file can be used to delineate comments; anything from a `//` to the end of the line will be ignored by trialyzer.
 
 Additional specifications may be given on their own lines, which will not be taken as part of the fingermap. These options are:
 
-- `first_pos:` Specifies the position of the first key in the fingermap. The format for this is `first_pos: ROW col`. Defaults to `NUMBER 0` if not given. [[More info|data-types#rows-and-columns]]
+- `first_pos:` Specifies the [[position|data-types#rows-and-columns]] of the first key in the fingermap. The format for this is `first_pos: ROW col`. Defaults to `NUMBER 0` if not given.
 
 # Boards
 
@@ -63,11 +63,11 @@ default_key: THUMB 2 alt_l
 
 Double slashes `//` in the file can be used to delineate comments; anything from a `//` to the end of the line will be ignored by trialyzer.
 
-Each line in the specification describes the physical coordinates ([[More info|data-types#coordinates]]) of one or more keys. Layouts and fingermaps do not need to use every key specified in the board.
+Each line in the specification describes the [[physical coordinates|data-types#coordinates]] of one or more keys. Layouts and fingermaps do not need to use every key specified in the board.
 
 The format of each line is `ROW col x y col2`. 
 
-- `ROW` and `col` specify the position of the key in question. [[More info|data-types#rows-and-columns]]
+- `ROW` and `col` specify the [[position|data-types#rows-and-columns]] of the key in question.
 - `x` and `y` specify the coordinates of the key.
 - `col2` is optional. If present, additional keys in the row will be specified up to and including the key at `ROW col2`, each spaced a distance of +1.0 from the previous key. This feature allows evenly spaced runs of keys to be described in one line, greatly improving conciseness.  
   For example,  
@@ -86,7 +86,7 @@ The format of each line is `ROW col x y col2`.
 
 Additional specifications may be given on their own lines. These options are:
 
-- `default_key:` Specifies a key that will be included by default in any layout using this board. The format for this is `default_key: ROW col key_name`. [[More info|data-types#rows-and-columns]] If a layout specifies this key in a different position, or specifies a different key in this position, the layout's specification takes priority.
+- `default_key:` Specifies a key that will be included by default in any layout using this board. The format for this is `default_key: ROW col key_name`. ([[More info on positions|data-types#rows-and-columns]]) If a layout specifies this key in a different position, or specifies a different key in this position, the layout's specification takes priority.
 
 # Constraintmaps
 
@@ -104,4 +104,4 @@ Double slashes `//` in the file can be used to delineate comments; anything from
 
 Additional specifications may be given on their own lines, which will not be taken as part of the constraintmap. These options are:
 
-- `first_pos:` Specifies the position of the first key in the constraintmap. The format for this is `first_pos: ROW col`. Defaults to `TOP 1` if not given. [[More info|data-types#rows-and-columns]]
+- `first_pos:` Specifies the [[position|data-types#rows-and-columns]] of the first key in the constraintmap. The format for this is `first_pos: ROW col`. Defaults to `TOP 1` if not given.
