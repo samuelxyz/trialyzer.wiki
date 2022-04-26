@@ -17,6 +17,8 @@ Additional specifications may be given on their own lines, which will not be tak
 - `fingermap:` Specifies the name of a fingermap found in `/fingermaps/`, which will be used for the layout. Defaults to `traditional` if not given.
 - `board:` Specifies the name of a board found in `/boards/`, which will be used for the layout. Defaults to `ansi` if not given.
 - `first_pos:` Specifies the [[position|data-types#rows-and-columns]] of the first key in the layout. The format for this is `first_pos: ROW col`. Defaults to `TOP 1` if not given.
+- `special:` Specifies a rule to use when processing the corpus, such as for assigning special shift behavior. The format is `special: corpus_character key1 [key2 [...]]`. When that character is encountered in the corpus, it will be replaced by the specified key sequence. Default values include `A` being replaced with `shift_key a`, and so on, if a shift key is included in the corpus processing settings.
+- `repeat_key:` Assigns a key to be used as a *repeat key*, which is a key that acts as another of whatever the last key before it was. These are sometimes  discussed in layout analysis as a way to avoid having to press a key multiple times consecutively with the same finger, so I added them as a way to see if they're any good. It turns out they are!
 
 A key may not appear more than once in the layout.
 
