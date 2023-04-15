@@ -17,8 +17,9 @@ Additional specifications may be given on their own lines, which will not be tak
 - `fingermap:` Specifies the name of a fingermap found in `/fingermaps/`, which will be used for the layout. Defaults to `traditional` if not given.
 - `board:` Specifies the name of a board found in `/boards/`, which will be used for the layout. Defaults to `ansi` if not given.
 - `first_pos:` Specifies the [[position|data-types#rows-and-columns]] of the first key in the layout. The format for this is `first_pos: ROW col`. Defaults to `TOP 1` if not given.
-- `special:` Specifies a rule to use when processing the corpus, such as for assigning special shift behavior. The format is `special: corpus_character key1 [key2 [...]]`. When that character is encountered in the corpus, it will be replaced by the specified key sequence. Default values include `A` being replaced with `shift_key a`, and so on, if a shift key is included in the corpus processing settings.
+- `special:` Specifies a rule to use when processing the corpus, such as for assigning special shift behavior. The format is `special: corpus_string key1 [key2 [...]]`. When the specified `corpus_string` is encountered in the corpus, it will be replaced by the specified key sequence. Default values include `A` being replaced with `shift_key a`, and so on, if a shift key is included in the corpus processing settings. Currently, `corpus_string` cannot contain whitespace or `//`. Longer `corpus_string`s take priority over shorter ones.
 - `repeat_key:` Assigns a key to be used as a *repeat key*, which is a key that acts as another of whatever the last key before it was. These are sometimes  discussed in layout analysis as a way to avoid having to press a key multiple times consecutively with the same finger, so I added them as a way to see if they're any good. It turns out they are!
+- If `shift` or `space` are specified in the layout, they will be used instead of the `shift_key` or `space_key` in your user settings. (Unless you've told trialyzer not to analyze shift or space, which is done by setting those rules to empty strings.)
 
 A key may not appear more than once in the layout.
 
